@@ -1,0 +1,46 @@
+(deck) C:\Users\aryan\claude\Projects\review_dashboards>python pipeline.py "https://play.google.com/store/apps/details?id=com.csam.icici.bank.imobile" --reviews 5000 -q "what is the split of positive vs negative in UPI?"
+
+============================================================
+STEP 1/4  SCRAPE
+============================================================
+  scraped 5000 reviews + metadata for com.csam.icici.bank.imobile
+
+============================================================
+STEP 2/4  ENRICH (LLM tagging)
+============================================================
+  enriching 5000 reviews | 23 product areas | 100 calls x 50, 8 at a time
+ 96%|███████████████████████████████████████████████████████████████████████████████████████▎   | 96/100 [10:02<00:24,  6.05s/batch]    batch 99 failed (Expecting value: line 157 column 1 (char 858)); using defaults
+100%|██████████████████████████████████████████████████████████████████████████████████████████| 100/100 [10:16<00:00,  6.17s/batch]
+  enriched 5000 reviews in 616.7s | ~$0.2243 | 0 short batch(es)
+
+============================================================
+STEP 3/4  LOAD INTO POSTGRES + PGVECTOR
+============================================================
+  embedding 4800 reviews with all-MiniLM-L6-v2 (CPU)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 3244.46it/s]
+100%|███████████████████████████████████████████████████████████████████████████████████████████████| 75/75 [22:14<00:00, 17.79s/it]
+  loaded/updated 5000 reviews | DB now has 5000 (5000 embedded)
+
+============================================================
+STEP 4/4  ASK
+============================================================
+  Q: what is the split of positive vs negative in UPI?
+
+  route: analytics
+  SQL: SELECT sentiment, COUNT(*) AS count FROM reviews JOIN apps ON reviews.app_id = apps.app_id WHERE product_area = 'UPI & Payments' GROUP BY sentiment
+  sentiment | count
+  negative | 70
+  positive | 56
+  neutral | 7
+
+============================================================
+DONE
+============================================================
+  scrape :   11.6s
+  enrich :  616.8s
+  load   : 1361.9s
+  ask    :    6.6s
+  TOTAL  : 1996.9s  (URL -> answer)
+
+(deck) C:\Users\aryan\claude\Projects\review_dashboards>

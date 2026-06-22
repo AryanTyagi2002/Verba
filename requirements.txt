@@ -1,0 +1,21 @@
+# Step 1 - scraping (scrape.py / Playstore_scraping/v1.py)
+google-play-scraper>=1.2.7
+pandas>=2.2
+tqdm>=4.66
+
+# Step 2 - enrichment (enrich.py)
+openai>=1.30
+python-dotenv>=1.0
+
+# Step 3 - load into Postgres + pgvector (load_to_db.py)
+psycopg2-binary>=2.9
+pgvector>=0.3
+sentence-transformers>=2.7
+
+# Step 5 - dashboard (app.py)
+streamlit==1.40.0   # pinned: newer builds switched to starlette and break on version clashes
+plotly>=5.22
+
+# Step 6 - web app (api.py + web/index.html)
+fastapi>=0.110
+uvicorn[standard]>=0.29

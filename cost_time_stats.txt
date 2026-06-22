@@ -1,0 +1,20 @@
+Loaded 10,000 reviews from com.csam.icici.bank.imobile_reviews.csv
+Tagging 200 reviews with openai/gpt-4o-mini in 1 call(s) of up to 200...
+
+100%|█████████████████████████████████████████████████████████████████████████████████| 1/1 [00:54<00:00, 54.44s/batch]
+
+---------------------------------
+Done. Saved 200 tagged reviews -> com.csam.icici.bank.imobile_reviews_enriched.csv
+Time taken      : 54.5 seconds  (0.27s per review)
+API calls       : 1
+Tokens used     : 4,687 in + 9,580 out
+Cost this run   : $0.0065 for 200 reviews
+Projected 10k   : $0.32
+---------------------------------
+
+
+===============================================QUERY=================================================
+python pipeline.py "https://play.google.com/store/apps/details?id=com.csam.icici.bank.imobile" --reviews 5000 -q "what is the split of positive vs negative in UPI?"
+
+=============================================STREAMLIT===============================================
+python -m streamlit run app.py

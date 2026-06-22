@@ -1,0 +1,19 @@
+# --- Core pipeline ---
+google-play-scraper>=1.2.7      # scrape Play Store app metadata + reviews
+psycopg2-binary>=2.9            # Postgres driver
+pgvector>=0.3                   # registers the vector type for psycopg2
+python-dotenv>=1.0             # load DB + API creds from .env
+tqdm>=4.66                     # progress bars in the pipeline
+
+# --- LLM + embeddings ---
+openai>=1.30                   # GPT-4o-mini for enrichment, routing, answers
+sentence-transformers>=2.7     # local MiniLM embeddings (CPU)
+
+# --- RAG ---
+llama-index-core>=0.11
+llama-index-llms-openai>=0.2
+
+# --- Dashboard ---
+streamlit>=1.36
+plotly>=5.22
+pandas>=2.2

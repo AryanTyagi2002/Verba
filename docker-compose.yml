@@ -1,0 +1,23 @@
+# Postgres 16 with the pgvector extension already built in.
+# Start it:  docker compose up -d
+# Stop it:   docker compose down        (add -v to also delete the data)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: review_db
+    environment:
+      POSTGRES_USER: reviews
+      POSTGRES_PASSWORD: reviews
+      POSTGRES_DB: reviews
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviews"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

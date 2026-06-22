@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verba — Review Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#070809;min-height:100%;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;}
+  body{background:radial-gradient(1200px 800px at 18% 12%, rgba(124,240,61,0.10), transparent 55%),radial-gradient(1100px 760px at 86% 88%, rgba(61,165,240,0.12), transparent 55%),linear-gradient(160deg,#0a0c0e 0%,#070809 60%,#060708 100%);background-attachment:fixed;}
+  ::selection{background:rgba(124,240,61,0.25);}
+  .blob{position:fixed;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0;}
+  .wrap{position:relative;z-index:1;}
+  .hidden{display:none !important;}
+  .card{background:rgba(255,255,255,0.045);backdrop-filter:blur(40px) saturate(140%);-webkit-backdrop-filter:blur(40px) saturate(140%);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);}
+  .cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-weight:600;}
+  .btn{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#8df74f,#6fe233);color:#08240a;border:none;border-radius:13px;padding:12px 18px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(124,240,61,0.35);transition:transform .15s;}
+  .btn:hover{transform:translateY(-1px);}
+  input{font-family:inherit;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes floaty2{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes logIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulseGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+  @keyframes dotb{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+  @keyframes donutIn{from{opacity:0;transform:rotate(-16deg) scale(.82)}to{opacity:1;transform:rotate(0) scale(1)}}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  @keyframes verbaWrite{from{clip-path:inset(-18% 100% -28% -6%)}to{clip-path:inset(-18% -8% -28% -6%)}}
+  @keyframes verbaNib{0%{left:2%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:99%;opacity:0}}
+  @keyframes nibGlow{0%,100%{box-shadow:0 0 10px 2px rgba(124,240,61,.9),0 0 22px 6px rgba(61,165,240,.5)}50%{box-shadow:0 0 16px 4px rgba(124,240,61,1),0 0 30px 9px rgba(61,165,240,.6)}}
+  @keyframes askGlow{0%,100%{box-shadow:0 0 0 1px rgba(124,240,61,0.18),0 0 26px rgba(124,240,61,0.18),0 30px 80px rgba(0,0,0,0.6);}50%{box-shadow:0 0 0 1px rgba(124,240,61,0.45),0 0 48px rgba(124,240,61,0.42),0 30px 80px rgba(0,0,0,0.6);}}
+  .askglow{animation:askGlow 2.6s ease-in-out infinite;}
+  .verbaLogo{position:relative;display:inline-block;}
+  .verbaLogo .word{display:inline-block;font-family:'Dancing Script',cursive;font-weight:700;font-size:64px;line-height:1;padding:0 6px;background:linear-gradient(110deg,#7CF03D 10%,#5fd06a 40%,#3DA5F0 90%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:verbaWrite 1.5s cubic-bezier(.55,.05,.25,1) both;}
+  .verbaLogo .nib{position:absolute;top:30%;width:9px;height:9px;border-radius:50%;background:#bff58a;animation:verbaNib 1.5s cubic-bezier(.55,.05,.25,1) both, nibGlow 1s ease-in-out infinite;}
+  .step{display:flex;align-items:center;justify-content:center;width:22px;height:14px;background:rgba(255,255,255,0.07);border:none;border-radius:5px;cursor:pointer;color:rgba(255,255,255,0.55);}
+  .step:hover{background:rgba(255,255,255,0.16);color:#fff;}
+</style>
+</head>
+<body>
+<div class="blob" style="top:-120px;left:-80px;width:520px;height:520px;background:radial-gradient(circle, rgba(124,240,61,0.16), transparent 68%);animation:floaty 11s ease-in-out infinite;"></div>
+<div class="blob" style="bottom:-160px;right:-100px;width:600px;height:600px;background:radial-gradient(circle, rgba(61,165,240,0.16), transparent 68%);animation:floaty2 13s ease-in-out infinite;"></div>
+
+<!-- ============ PHASE: URL (editorial split) ============ -->
+<div id="phase-url" class="wrap" style="min-height:100vh;display:flex;">
+  <div style="width:1080px;max-width:94vw;margin:auto;padding:48px 24px;display:flex;gap:56px;align-items:center;flex-wrap:wrap;">
+    <!-- LEFT -->
+    <div style="flex:1;min-width:320px;">
+      <div class="verbaLogo" style="margin-bottom:22px;"><span class="word">Verba</span><span class="nib"></span></div>
+      <h1 style="font-size:46px;line-height:1.06;font-weight:800;margin:0 0 16px;letter-spacing:-0.025em;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 1.45s both;">Understand what<br>your users are<br>really saying.</h1>
+      <p style="font-size:15.5px;color:rgba(255,255,255,0.5);margin:0 0 30px;line-height:1.55;max-width:440px;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 1.6s both;">Drop a Google Play URL. We scrape every review, enrich it with AI, and build a dashboard you can ask questions to.</p>
+      <div style="max-width:520px;background:rgba(255,255,255,0.05);backdrop-filter:blur(40px) saturate(140%);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:9px 9px 9px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 24px 70px rgba(0,0,0,0.5);animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 1.78s both;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;opacity:.55;"><path d="M5 3.5v17l13.5-8.5L5 3.5Z" fill="#7CF03D"/></svg>
+        <input id="urlInput" placeholder="Paste Google Play URL…" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-size:15px;font-weight:500;">
+        <button class="btn" onclick="start()">Analyze<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#08240a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:18px;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 1.95s both;">
+        <span style="font-size:13.5px;color:rgba(255,255,255,0.55);font-weight:500;">Reviews to analyze:</span>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:11px;padding:6px 8px 6px 16px;">
+          <span id="reviewCount" style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;min-width:52px;text-align:right;">500</span>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <button class="step" onclick="incReviews()"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="step" onclick="decReviews()"><svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <span style="font-size:13px;color:rgba(255,255,255,0.35);">(max 50,000)</span>
+      </div>
+      <div id="urlErr" style="color:#FF6B5E;font-size:13px;margin-top:14px;"></div>
+    </div>
+    <!-- RIGHT: last analyzed + others -->
+    <div style="flex:none;width:380px;max-width:94vw;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) 2.15s both;">
+      <div class="cap" style="letter-spacing:.16em;margin-bottom:14px;">Last analyzed</div>
+      <div id="lastCard"></div>
+      <div id="savedApps" style="margin-top:18px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PHASE: PROCESSING ============ -->
+<div id="phase-proc" class="wrap hidden" style="min-height:100vh;display:flex;">
+  <div style="width:980px;max-width:94vw;margin:auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;">
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:18px;">
+      <div style="text-align:center;">
+        <div id="procTitle" style="font-size:20px;font-weight:700;">Analyzing…</div>
+        <div id="procPct" class="cap" style="color:rgba(124,240,61,0.8);letter-spacing:.2em;margin-top:6px;">0% complete</div>
+      </div>
+      <div id="stepCircles" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;"></div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></div>
+        <div style="width:11px;height:11px;border-radius:50%;background:#febc2e;"></div>
+        <div style="width:11px;height:11px;border-radius:50%;background:#28c840;"></div>
+        <span style="margin-left:8px;font-size:12px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,0.4);">pipeline.log — streaming</span>
+      </div>
+      <div id="console" style="height:328px;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom, transparent, #000 14%);mask-image:linear-gradient(to bottom, transparent, #000 14%);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PHASE: DASHBOARD ============ -->
+<div id="phase-dash" class="wrap hidden" style="min-height:100vh;">
+  <button onclick="goHome()" style="position:fixed;top:20px;left:20px;z-index:6;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:12px;padding:8px 14px;font-family:inherit;font-size:13px;cursor:pointer;">← New analysis</button>
+  <div style="max-width:1160px;margin:0 auto;padding:46px 24px 170px;">
+    <div id="dashHeader" style="margin-bottom:22px;"></div>
+    <div id="dashGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;"></div>
+    <div id="answerArea" style="margin-top:22px;"></div>
+  </div>
+  <div style="position:fixed;left:0;right:0;bottom:30px;display:flex;justify-content:center;pointer-events:none;z-index:5;">
+    <div style="width:780px;max-width:92vw;pointer-events:auto;">
+      <div class="askglow" style="background:rgba(20,22,25,0.82);backdrop-filter:blur(40px) saturate(160%);border:1px solid rgba(124,240,61,0.35);border-radius:20px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex:none;opacity:.5;"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="askInput" placeholder="Ask anything…" style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;font-weight:500;" onkeydown="if(event.key==='Enter')doAsk()">
+        <button onclick="doAsk()" style="flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#8df74f,#6fe233);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(124,240,61,0.35);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#08240a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:rgba(255,255,255,0.3);margin-top:10px;">Ask anything — answers cite the actual reviews behind them</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOADING OVERLAY ============ -->
+<div id="loading" class="hidden" style="position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(7,8,9,0.55);backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);animation:fadeIn .25s ease both;">
+  <div style="position:relative;width:120px;height:120px;">
+    <div style="position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle, rgba(124,240,61,0.22), transparent 65%);filter:blur(16px);animation:pulseGlow 2.4s ease-in-out infinite;"></div>
+    <div id="loadRing" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#7CF03D 0%, rgba(255,255,255,0.08) 0%);transition:background .15s linear;"></div>
+    <div style="position:absolute;inset:-5px;border-radius:50%;border-top:2px solid rgba(124,240,61,0.5);border-right:2px solid transparent;border-bottom:2px solid transparent;border-left:2px solid transparent;animation:sweep 1.6s linear infinite;"></div>
+    <div style="position:absolute;inset:9px;border-radius:50%;background:#0a0c0e;display:flex;align-items:center;justify-content:center;"><span id="loadPct" style="font-size:28px;font-weight:800;">0%</span></div>
+  </div>
+  <div id="loadingText" style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.7);">Loading…</div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('en-US');
+const SENT = {positive:"#7CF03D", negative:"#FF6B5E", neutral:"rgba(255,255,255,0.25)"};
+const STAGES = [{key:'scrape',name:'Scraping reviews',sub:'Python scraper · Google Play'},
+                {key:'enrich',name:'Enriching with LLM',sub:'sentiment · category · severity'},
+                {key:'load',name:'Embedding & storing',sub:'Postgres + pgvector'}];
+const STAGE_BASE = {scrape:0, enrich:1, load:2};
+let stageState={scrape:'idle',enrich:'idle',load:'idle'}, stageVal={scrape:'',enrich:'',load:''};
+let stageFrac={scrape:0,enrich:0,load:0};
+let CURRENT_APP=null;
+
+function show(p){ ['url','proc','dash'].forEach(x=>$('#phase-'+x).classList.toggle('hidden', x!==p)); window.scrollTo(0,0); }
+
+// 0-100 loading overlay
+let _lt=null,_lp=0;
+function setLoadPct(p){ _lp=Math.max(0,Math.min(100,p)); const r=Math.round(_lp); $('#loadRing').style.background=`conic-gradient(#7CF03D ${r}%, rgba(255,255,255,0.08) ${r}%)`; $('#loadPct').textContent=r+'%'; }
+function showLoading(t){ $('#loadingText').textContent=t||'Loading…'; $('#loading').classList.remove('hidden'); setLoadPct(0); clearInterval(_lt); _lt=setInterval(()=>{ if(_lp<90) setLoadPct(_lp+(90-_lp)*0.08+0.4); },110); }
+function hideLoading(){ clearInterval(_lt); setLoadPct(100); setTimeout(()=>$('#loading').classList.add('hidden'),250); }
+
+function iconBox(icon,name,size){ const s=size||46,r=Math.round(s*0.28);
+  if(icon) return `<img src="${icon}" alt="" style="flex:none;width:${s}px;height:${s}px;border-radius:${r}px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,0.4);" onerror="this.style.display='none'">`;
+  return `<div style="flex:none;width:${s}px;height:${s}px;border-radius:${r}px;background:linear-gradient(150deg,#7CF03D,#3DA5F0);display:flex;align-items:center;justify-content:center;font-weight:800;color:#06240b;font-size:${Math.round(s*0.42)}px;">${esc((name||'?').trim()[0]||'?')}</div>`; }
+
+function typePlaceholder(el, phrases){ if(!el) return; let pi=0,ci=0,del=false;
+  (function tick(){ if(document.activeElement===el||el.value){ setTimeout(tick,500); return; }
+    const w=phrases[pi%phrases.length]; ci+=del?-1:1;
+    el.setAttribute('placeholder', w.slice(0,Math.max(0,ci))+((!del&&ci<w.length)?'▋':''));
+    let d=del?28:52; if(!del&&ci>=w.length){del=true;d=1500;} else if(del&&ci<=0){del=false;pi++;d=350;}
+    setTimeout(tick,d); })(); }
+const ASK_EXAMPLES=["why are users unhappy with payments?","how many 1-star reviews mention crashes?","summarise the high-severity complaints","what do users love most about it?","which product area has the most complaints?"];
+const URL_EXAMPLES=["play.google.com/store/apps/details?id=com.whatsapp","play.google.com/store/apps/details?id=com.spotify.music","play.google.com/store/apps/details?id=com.csam.icici.bank.imobile"];
+
+// review-count stepper
+const REVIEW_STEPS=[100,250,500,1000,2500,5000,10000,25000,50000];
+let reviewIdx=2;
+function renderReviews(){ $('#reviewCount').textContent=fmt(REVIEW_STEPS[reviewIdx]); }
+function incReviews(){ reviewIdx=Math.min(REVIEW_STEPS.length-1,reviewIdx+1); renderReviews(); }
+function decReviews(){ reviewIdx=Math.max(0,reviewIdx-1); renderReviews(); }
+
+function validPlayUrl(u){ return /play\.google\.com\/store\/apps\/details\?[^\s]*\bid=[A-Za-z0-9._]+/.test(u); }
+
+// ---- analyze flow ----
+function start(){
+  const url=$('#urlInput').value.trim(); $('#urlErr').textContent='';
+  if(!url){ $('#urlErr').textContent='Paste a Google Play app URL first.'; return; }
+  if(!validPlayUrl(url)){ $('#urlErr').textContent='Not a valid Google Play app URL (…/store/apps/details?id=…).'; return; }
+  const n=REVIEW_STEPS[reviewIdx];
+  stageState={scrape:'idle',enrich:'idle',load:'idle'}; stageVal={scrape:'',enrich:'',load:''}; stageFrac={scrape:0,enrich:0,load:0};
+  $('#console').innerHTML=''; $('#procTitle').textContent='Analyzing…'; renderStepCircles();
+  show('proc');
+  fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,n_reviews:n})})
+    .then(r=>r.json()).then(({job_id})=>streamJob(job_id)).catch(e=>addLog('error: '+e));
+}
+function renderStepCircles(){ $('#stepCircles').innerHTML=STAGES.map((s,idx)=>{
+  const st=stageState[s.key],done=st==='done',active=st==='active';
+  const frac=done?1:(stageFrac[s.key]||0),pct=Math.round(frac*100);
+  const center=done?'✓':(active?pct+'%':(idx+1));
+  const ccol=done?'#7CF03D':(active?'#fff':'rgba(255,255,255,0.4)');
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:11px;opacity:${st==='idle'?0.5:1};transition:opacity .3s;width:128px;">
+    <div style="position:relative;width:118px;height:118px;">
+      <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#7CF03D ${pct}%, rgba(255,255,255,0.08) ${pct}%);transition:background .25s linear;"></div>
+      ${active?'<div style="position:absolute;inset:-4px;border-radius:50%;border-top:2px solid rgba(124,240,61,0.6);border-right:2px solid transparent;border-bottom:2px solid transparent;border-left:2px solid transparent;animation:sweep 1.5s linear infinite;"></div>':''}
+      <div style="position:absolute;inset:8px;border-radius:50%;background:#0a0c0e;display:flex;align-items:center;justify-content:center;"><span style="font-size:${done?30:22}px;font-weight:800;color:${ccol};">${center}</span></div>
+    </div>
+    <div style="text-align:center;"><div style="font-size:13px;font-weight:700;">${s.name}</div><div style="font-size:11px;color:rgba(255,255,255,0.42);min-height:14px;">${stageVal[s.key]||(st==='idle'?'waiting':s.sub)}</div></div>
+  </div>`;
+}).join('');
+  let tot=0; STAGES.forEach(s=>{ tot += stageState[s.key]==='done'?1:(stageFrac[s.key]||0); });
+  $('#procPct').textContent=Math.round(tot/STAGES.length*100)+'% complete';
+}
+function addLog(t){ const c=$('#console'),d=document.createElement('div'); d.style.cssText="font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.5;animation:logIn .3s ease both;color:rgba(255,255,255,0.7);"; d.innerHTML=`<span style="opacity:.45;">›</span> ${esc(t)}`; c.appendChild(d); while(c.children.length>22)c.removeChild(c.firstChild); }
+function streamJob(jobId){ const es=new EventSource('/api/stream/'+jobId);
+  es.onmessage=ev=>{ const m=JSON.parse(ev.data);
+    if(m.type==='log') addLog(m.text);
+    else if(m.type==='stage'){ stageState[m.stage]=m.status; renderStepCircles(); }
+    else if(m.type==='progress'){ stageFrac[m.stage]=m.frac||0; if(m.tail)stageVal[m.stage]=m.tail; renderStepCircles(); }
+    else if(m.type==='done'){ es.close(); CURRENT_APP=m.app_id; STAGES.forEach(s=>stageState[s.key]='done'); renderStepCircles(); showLoading('Building dashboard…'); loadDashboard(m.app_id); }
+    else if(m.type==='error'){ es.close(); $('#procTitle').textContent='Failed'; addLog('✗ '+m.message); }
+  };
+  es.onerror=()=>es.close();
+}
+
+// ---- saved apps (landing right column) ----
+function loadApps(){
+  const last=$('#lastCard'), rest=$('#savedApps');
+  last.innerHTML=`<div class="card" style="padding:18px;"><div class="cap" style="opacity:.55;">loading…</div></div>`; rest.innerHTML='';
+  fetch('/api/apps').then(r=>{ if(!r.ok) throw new Error('server '+r.status); return r.json(); }).then(list=>{
+    if(!list||!list.length){ last.innerHTML=`<div class="card" style="padding:18px;color:rgba(255,255,255,0.5);font-size:13px;">No apps analyzed yet — paste a URL to create your first.</div>`; return; }
+    const a=list[0], neg=a.pct_neg!=null?Math.round(a.pct_neg):null;
+    last.innerHTML=`<div class="card" style="padding:22px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">${iconBox(a.icon,a.app_name,46)}
+        <div style="flex:1;min-width:0;"><div style="font-size:15.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.app_name)}</div><div style="font-size:12px;color:rgba(255,255,255,0.45);">${fmt(a.n_reviews)} reviews indexed</div></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:${neg!=null?'18':'4'}px;">
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:13px;padding:13px;text-align:center;"><div style="font-size:30px;font-weight:800;line-height:1;">${a.avg_rating!=null?a.avg_rating:'—'}<span style="font-size:16px;color:#FFB23D;">★</span></div><div style="font-size:10.5px;color:rgba(255,255,255,0.45);margin-top:6px;">Avg rating</div></div>
+        ${neg!=null?`<div style="flex:1;background:rgba(255,107,94,0.08);border:1px solid rgba(255,107,94,0.22);border-radius:13px;padding:13px;text-align:center;"><div style="font-size:30px;font-weight:800;color:#FF6B5E;line-height:1;">${neg}%</div><div style="font-size:10.5px;color:rgba(255,107,94,0.7);margin-top:6px;">Negative</div></div>`:''}
+      </div>
+      <button onclick="openSaved(${a.app_id})" class="btn" style="width:100%;justify-content:center;background:rgba(255,255,255,0.06);color:#fff;border:1px solid rgba(255,255,255,0.1);box-shadow:none;margin-top:6px;">Open dashboard<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>`;
+    const others=list.slice(1);
+    if(others.length){ rest.innerHTML=`<div class="cap" style="letter-spacing:.16em;margin:4px 0 10px;">More analyzed</div>`+
+      others.map(o=>`<button onclick="openSaved(${o.app_id})" style="width:100%;display:flex;align-items:center;gap:10px;margin-bottom:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#fff;border-radius:12px;padding:10px 12px;font-family:inherit;cursor:pointer;text-align:left;" onmouseover="this.style.background='rgba(255,255,255,0.09)'" onmouseout="this.style.background='rgba(255,255,255,0.04)'">${iconBox(o.icon,o.app_name,30)}<span style="flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(o.app_name)}</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">${fmt(o.n_reviews)}</span></button>`).join(''); }
+  }).catch(err=>{ last.innerHTML=`<div class="card" style="padding:18px;color:#FF6B5E;font-size:12.5px;line-height:1.5;">Couldn't load saved apps: ${esc(err.message)}.<br>Open <b>http://localhost:8000</b> (served by the API), not the .html file.</div>`; });
+}
+function openSaved(id){ CURRENT_APP=id; showLoading('Opening dashboard…'); loadDashboard(id); }
+function goHome(){ show('url'); loadApps(); }
+
+function loadDashboard(id){
+  fetch('/api/dashboard?app_id='+id).then(r=>{ if(!r.ok) throw new Error('server '+r.status); return r.json(); })
+    .then(d=>{ if(d.error) throw new Error(d.error); renderDashboard(d); show('dash'); hideLoading(); })
+    .catch(err=>{ hideLoading(); alert('Could not open this app: '+err.message); });
+}
+function negColor(p){ return p>=60?'#FF6B5E':p>=40?'#FFB23D':'#7CF03D'; }
+
+function renderDashboard(d){
+  const a=d.app,k=d.kpi,pos=k.pos||0,neg=k.neg||0,neu=k.neu||0;
+  $('#dashHeader').innerHTML=`<div style="display:flex;align-items:center;gap:18px;animation:fadeUp .6s ease both;flex-wrap:wrap;">
+    ${iconBox(a.icon,a.app_name,54)}
+    <div style="flex:1;min-width:200px;"><div style="font-size:22px;font-weight:800;">${esc(a.app_name)}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:8px;"><span style="width:7px;height:7px;border-radius:50%;background:#7CF03D;box-shadow:0 0 8px #7CF03D;"></span>${fmt(k.total)} reviews analyzed • avg ${k.avg_rating}★ • Play Store ${a.overall_rating?Number(a.overall_rating).toFixed(2):'—'}★</div></div>
+    <div style="display:flex;gap:14px;">
+      <div class="card" style="padding:14px 26px;text-align:center;min-width:120px;"><div class="cap" style="margin-bottom:6px;">Avg rating</div><div style="font-size:40px;font-weight:800;line-height:1;">${k.avg_rating}<span style="font-size:20px;color:#FFB23D;">★</span></div></div>
+      <div style="background:rgba(255,107,94,0.08);border:1px solid rgba(255,107,94,0.22);border-radius:18px;padding:14px 26px;text-align:center;min-width:120px;"><div class="cap" style="color:rgba(255,107,94,0.7);margin-bottom:6px;">Negative</div><div style="font-size:40px;font-weight:800;color:#FF6B5E;line-height:1;">${neg}%</div></div>
+    </div></div>`;
+
+  const donut=`<div class="card" style="animation:fadeUp .6s ease .05s both;"><div style="font-size:14px;font-weight:700;margin-bottom:18px;">Sentiment split</div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div style="position:relative;width:118px;height:118px;flex:none;animation:donutIn .9s cubic-bezier(.2,.8,.2,1) both;">
+        <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#7CF03D 0 ${pos}%, #FF6B5E ${pos}% ${pos+neg}%, rgba(255,255,255,0.16) ${pos+neg}% 100%);"></div>
+        <div style="position:absolute;inset:13px;border-radius:50%;background:#0b0d0f;display:flex;flex-direction:column;align-items:center;justify-content:center;"><div style="font-size:24px;font-weight:800;">${pos}%</div><div style="font-size:10px;color:rgba(255,255,255,0.45);">positive</div></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:11px;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:9px;"><span style="width:10px;height:10px;border-radius:3px;background:#7CF03D;"></span>Positive<span style="margin-left:auto;font-weight:700;">${pos}%</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><span style="width:10px;height:10px;border-radius:3px;background:#FF6B5E;"></span>Negative<span style="margin-left:auto;font-weight:700;">${neg}%</span></div>
+        <div style="display:flex;align-items:center;gap:9px;"><span style="width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,0.25);"></span>Neutral<span style="margin-left:auto;font-weight:700;">${neu}%</span></div></div></div></div>`;
+
+  const rmax=Math.max(1,...(d.ratings||[]).map(r=>r.n)),rmap={}; (d.ratings||[]).forEach(r=>rmap[r.rating]=r.n);
+  let rbars=''; for(let s=5;s>=1;s--){ const n=rmap[s]||0,w=Math.round(n/rmax*100),col=s>=4?'linear-gradient(90deg,#7CF03D,#aef76f)':s===3?'rgba(255,255,255,0.35)':'linear-gradient(90deg,#FF6B5E,#ff9a8f)';
+    rbars+=`<div style="display:flex;align-items:center;gap:10px;font-size:12.5px;"><span style="width:30px;color:rgba(255,255,255,0.6);">${s}★</span><div style="flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,0.06);overflow:hidden;"><div style="height:100%;width:${w}%;background:${col};transform-origin:left;animation:growX .8s cubic-bezier(.2,.8,.2,1) both;"></div></div><span style="width:40px;text-align:right;color:rgba(255,255,255,0.5);">${n}</span></div>`; }
+  const ratings=`<div class="card" style="animation:fadeUp .6s ease .1s both;"><div style="font-size:14px;font-weight:700;margin-bottom:18px;">Rating distribution</div><div style="display:flex;flex-direction:column;gap:11px;">${rbars}</div></div>`;
+
+  const sevcol={high:'#FF6B5E',medium:'#FFB23D',low:'#7CF03D'},sevbg={high:'rgba(255,107,94,0.16)',medium:'rgba(255,178,61,0.16)',low:'rgba(124,240,61,0.16)'};
+  const comp=(d.complaints||[]).map(c=>`<div style="display:flex;align-items:center;gap:10px;"><span style="flex:none;font-size:10px;font-weight:700;padding:3px 8px;border-radius:7px;background:${sevbg[c.sev]};color:${sevcol[c.sev]};">${(c.sev||'').toUpperCase()}</span><span style="flex:1;font-size:12.5px;">${esc(c.specific_issue)}</span><span style="font-size:12px;color:rgba(255,255,255,0.45);font-weight:600;">${c.n}</span></div>`).join('')||'<div style="color:rgba(255,255,255,0.4);font-size:13px;">No complaints tagged.</div>';
+  const complaints=`<div class="card" style="animation:fadeUp .6s ease .15s both;"><div style="font-size:14px;font-weight:700;margin-bottom:16px;">Top complaints</div><div style="display:flex;flex-direction:column;gap:13px;">${comp}</div></div>`;
+
+  const amax=Math.max(1,...(d.areas||[]).map(r=>r.n));
+  const abars=(d.areas||[]).map(r=>{ const w=Math.round(r.n/amax*100),c=negColor(r.pct_neg);
+    return `<div style="display:flex;align-items:center;gap:12px;"><span style="width:150px;font-size:12.5px;color:rgba(255,255,255,0.75);">${esc(r.product_area)}</span><div style="flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,0.06);overflow:hidden;"><div style="height:100%;width:${w}%;background:linear-gradient(90deg,rgba(61,165,240,0.7),rgba(61,165,240,0.35));transform-origin:left;animation:growX .8s cubic-bezier(.2,.8,.2,1) both;"></div></div><span style="width:90px;text-align:right;font-size:12px;color:rgba(255,255,255,0.5);">${r.n} · <b style="color:${c};">${r.pct_neg}%</b></span></div>`; }).join('');
+  const areas=`<div class="card" style="grid-column:span 2;animation:fadeUp .6s ease .2s both;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;"><div style="font-size:14px;font-weight:700;">Product areas by volume</div><div style="font-size:11px;color:rgba(255,255,255,0.4);">bar = mentions · number = % negative</div></div><div style="display:flex;flex-direction:column;gap:13px;">${abars}</div></div>`;
+
+  const rec=(d.recent||[]).map(r=>{ const stars='★'.repeat(r.rating||0)+'☆'.repeat(5-(r.rating||0)),bc=r.sentiment==='negative'?'rgba(255,107,94,0.5)':r.sentiment==='positive'?'rgba(124,240,61,0.5)':'rgba(255,178,61,0.5)',sc=r.sentiment==='negative'?'#FF6B5E':r.sentiment==='positive'?'#7CF03D':'#FFB23D';
+    return `<div style="border-left:2px solid ${bc};padding-left:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span style="font-size:12px;color:${sc};">${stars}</span><span style="font-size:11.5px;color:rgba(255,255,255,0.45);">${esc(r.user_name||'User')}</span></div><div style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.78);">${esc((r.review_text||'').slice(0,160))}</div><div style="margin-top:8px;"><span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(61,165,240,0.15);color:#7db8ee;">${esc(r.product_area||'General')}</span></div></div>`; }).join('');
+  const recent=`<div class="card" style="animation:fadeUp .6s ease .25s both;"><div style="font-size:14px;font-weight:700;margin-bottom:16px;">Recent reviews</div><div style="display:flex;flex-direction:column;gap:14px;">${rec}</div></div>`;
+
+  $('#dashGrid').innerHTML=donut+ratings+complaints+areas+recent; $('#answerArea').innerHTML='';
+}
+
+// ---- ask ----
+function doAsk(){
+  const q=$('#askInput').value.trim(); if(!q) return;
+  const area=$('#answerArea');
+  area.innerHTML=`<div style="animation:fadeUp .4s ease both;"><div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:8px 14px;font-size:12.5px;color:rgba(255,255,255,0.6);margin-bottom:14px;">You asked: <b style="color:#fff;margin-left:4px;">${esc(q)}</b></div><div class="card"><div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(124,240,61,0.85);font-weight:600;">Searching reviews<span style="display:inline-flex;gap:3px;"><span style="width:5px;height:5px;border-radius:50%;background:#7CF03D;animation:dotb 1s infinite 0s;"></span><span style="width:5px;height:5px;border-radius:50%;background:#7CF03D;animation:dotb 1s infinite .15s;"></span><span style="width:5px;height:5px;border-radius:50%;background:#7CF03D;animation:dotb 1s infinite .3s;"></span></span></div></div></div>`;
+  area.scrollIntoView({behavior:'smooth',block:'end'});
+  fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,app_id:CURRENT_APP})})
+    .then(r=>r.json()).then(res=>renderAnswer(q,res)).catch(e=>{ area.innerHTML=`<div class="card" style="color:#FF6B5E;">Error: ${esc(e)}</div>`; });
+}
+function renderAnswer(q,res){
+  let body='';
+  if(res.path==='analytics'){
+    const cols=res.columns||[],rows=res.rows||[];
+    const table=`<table style="width:100%;border-collapse:collapse;font-size:13px;"><tr>${cols.map(c=>`<th style="text-align:left;padding:6px 10px;color:rgba(255,255,255,0.5);border-bottom:1px solid rgba(255,255,255,0.1);">${esc(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(v=>`<td style="padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.05);">${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+    let chart='';
+    if(cols.length===2&&rows.length>1&&rows.every(r=>!isNaN(Number(r[1])))){ const mx=Math.max(...rows.map(r=>Number(r[1])));
+      chart=`<div style="margin-top:16px;display:flex;flex-direction:column;gap:9px;">${rows.map(r=>`<div style="display:flex;align-items:center;gap:12px;"><span style="width:160px;font-size:12.5px;color:rgba(255,255,255,0.72);">${esc(r[0])}</span><div style="flex:1;height:13px;border-radius:7px;background:rgba(255,255,255,0.06);overflow:hidden;"><div style="height:100%;width:${Math.round(Number(r[1])/mx*100)}%;background:linear-gradient(90deg,#7CF03D,#aef76f);"></div></div><span style="width:60px;text-align:right;font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);">${esc(r[1])}</span></div>`).join('')}</div>`; }
+    body=`<div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:10px;">Computed directly from the database:</div><div style="background:rgba(0,0,0,0.25);border-radius:12px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9bf05f;overflow-x:auto;margin-bottom:14px;">${esc(res.sql)}</div>${table}${chart}`;
+  } else {
+    const src=res.sources||[];
+    const cites=src.slice(0,4).map(s=>{ const stars='★'.repeat(s.rating||0)+'☆'.repeat(5-(s.rating||0));
+      return `<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:12px;color:#FFB23D;">${stars}</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">${esc(s.sentiment)}</span></div><div style="font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.78);">${esc((s.review_text||'').slice(0,180))}</div><div style="margin-top:9px;"><span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(61,165,240,0.15);color:#7db8ee;">${esc(s.product_area||'General')}</span></div></div>`; }).join('');
+    const counts={positive:0,negative:0,neutral:0}; src.forEach(s=>counts[s.sentiment]=(counts[s.sentiment]||0)+1); const tot=src.length||1;
+    const seg=(c,col)=>`<div style="height:100%;width:${counts[c]/tot*100}%;background:${col};"></div>`;
+    const bar=src.length?`<div style="margin-top:18px;"><div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px;">Sentiment of the ${src.length} cited reviews</div><div style="display:flex;height:13px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,0.06);">${seg('positive','#7CF03D')}${seg('negative','#FF6B5E')}${seg('neutral','rgba(255,255,255,0.25)')}</div></div>`:'';
+    body=`<div style="font-size:15px;line-height:1.6;color:rgba(255,255,255,0.88);white-space:pre-wrap;">${esc(res.answer)}</div>${bar}${res.relaxed?'<div style="font-size:11.5px;color:rgba(255,255,255,0.4);margin-top:10px;">(no exact filter match — widened to semantic search)</div>':''}<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.45);margin:22px 0 12px;letter-spacing:.04em;">CITED FROM REVIEWS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${cites||'<div style="color:rgba(255,255,255,0.4);">No matching reviews.</div>'}</div>`;
+  }
+  $('#answerArea').innerHTML=`<div style="animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both;"><div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:8px 14px;font-size:12.5px;color:rgba(255,255,255,0.6);margin-bottom:14px;">You asked: <b style="color:#fff;margin-left:4px;">${esc(q)}</b><span style="margin-left:8px;font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(124,240,61,0.15);color:#9bf05f;">${esc(res.path)}</span></div><div class="card" style="border-color:rgba(124,240,61,0.18);">${body}</div></div>`;
+  $('#answerArea').scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+// init
+$('#urlInput').addEventListener('keydown',e=>{ if(e.key==='Enter') start(); });
+renderReviews(); loadApps();
+typePlaceholder($('#urlInput'), URL_EXAMPLES);
+typePlaceholder($('#askInput'), ASK_EXAMPLES);
+</script>
+</body>
+</html>

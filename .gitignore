@@ -1,0 +1,9 @@
+# secrets — never commit
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# scraped / generated data (optional: keep out of git if large)
+# Playstore_scraping/output/
